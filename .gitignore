@@ -1,0 +1,24 @@
+
+# Build directories and dependencies
+.deps/
+autom4te.cache/
+src/.deps/
+
+# Object files
+*.o
+*.Po
+*.Plo
+
+# Generated build files
+config.log
+config.status
+config.h
+stamp-h1
+src/.dirstamp
+src/.clangd
+
+# Compiled executable
+/terminally-hacked
+
+# Backup files
+*~

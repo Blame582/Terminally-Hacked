@@ -1,0 +1,334 @@
+TERMINALLY-HACKED — CURRENT STATUS / TODO
+
+PROJECT GOAL
+------------
+Build Terminally-Hacked into a usable lightweight terminal emulator
+that can eventually replace QTerminal on the Hackedbox desktop.
+
+Current setup:
+
+CRUX
+  |
+OpenRC
+  |
+Xorg
+  |
+Hackedbox
+  |
+  +-- CudaText
+  +-- QTFM
+  +-- QTerminal          <- current working terminal
+  |
+  +-- Terminally-Hacked  <- project / future replacement
+
+
+CURRENT PROBLEMS
+----------------
+
+[ ] CRITICAL: Terminal output only occupies a narrow area on the
+    far-left side of the window.
+
+[ ] Fix terminal output so it uses the entire available window width.
+
+[ ] Fix terminal grid / column calculation.
+
+[ ] Fix terminal row calculation.
+
+[ ] Make resizing recalculate the terminal grid correctly.
+
+[ ] Verify text wraps correctly across the full terminal width.
+
+
+SCROLLING
+---------
+
+[ ] Implement scrollback.
+
+[ ] Mouse-wheel scrolling.
+
+[ ] Keyboard scrolling.
+
+[ ] Page Up / Page Down.
+
+[ ] Maintain scrollback history instead of only displaying the
+    current page.
+
+
+TEXT SELECTION / HIGHLIGHTING
+-----------------------------
+
+[ ] Implement mouse text selection.
+
+[ ] Highlight ONLY the text that is selected.
+
+[ ] Allow selecting a portion of a line.
+
+[ ] Allow selecting multiple lines.
+
+[ ] Allow selecting text across multiple terminal rows.
+
+[ ] Clear the selection appropriately.
+
+[ ] Do NOT make "copy" mean copying the entire terminal page.
+
+
+COPY / PASTE
+------------
+
+[ ] Copy ONLY the currently highlighted/selected text.
+
+[ ] Paste clipboard contents.
+
+[ ] Ctrl+Shift+C = copy selected text.
+
+[ ] Ctrl+Shift+V = paste clipboard contents.
+
+[ ] Middle-click paste.
+
+[ ] Support X11 primary selection.
+
+[ ] Preserve line breaks when copying multiple lines.
+
+[ ] Support Select All separately for when the user actually wants
+    the entire terminal contents.
+
+
+COLORS
+------
+
+[ ] Implement ANSI color parsing.
+
+[ ] Render normal terminal colors.
+
+[ ] Render bright colors.
+
+[ ] Handle foreground colors.
+
+[ ] Handle background colors.
+
+[ ] Handle color reset sequences.
+
+[ ] Support common ANSI text attributes.
+
+
+TERMINAL RENDERING
+------------------
+
+[ ] Proper terminal character grid.
+
+[ ] Correct character-cell width.
+
+[ ] Correct character-cell height.
+
+[ ] Correct cursor position.
+
+[ ] Correct cursor rendering.
+
+[ ] Correct line wrapping.
+
+[ ] Correct newline handling.
+
+[ ] Correct carriage-return handling.
+
+[ ] Correct tab handling.
+
+[ ] Redraw correctly after scrolling.
+
+[ ] Redraw correctly after resizing.
+
+
+KEYBOARD
+--------
+
+[ ] Normal keyboard input.
+
+[ ] Backspace.
+
+[ ] Enter.
+
+[ ] Tab.
+
+[ ] Escape.
+
+[ ] Arrow keys.
+
+[ ] Home / End.
+
+[ ] Insert / Delete.
+
+[ ] Page Up / Page Down.
+
+[ ] Function keys.
+
+[ ] Modifier keys.
+
+[ ] Correct terminal escape sequences for special keys.
+
+
+PTY / SHELL
+-----------
+
+[ ] Continue using the PTY for the shell.
+
+[ ] Correctly pass keyboard input to the PTY.
+
+[ ] Correctly receive PTY output.
+
+[ ] Handle shell exit.
+
+[ ] Handle EOF.
+
+[ ] Handle terminal resize.
+
+[ ] Keep PTY rows/columns synchronized with the terminal window.
+
+
+ESCAPE SEQUENCES
+----------------
+
+[ ] Cursor movement.
+
+[ ] Cursor positioning.
+
+[ ] Clear screen.
+
+[ ] Clear line.
+
+[ ] Insert/delete characters.
+
+[ ] Insert/delete lines.
+
+[ ] Save/restore cursor.
+
+[ ] Scroll regions.
+
+[ ] Alternate screen buffer.
+
+[ ] Common shell/program escape sequences.
+
+
+MOUSE
+-----
+
+[ ] Mouse selection.
+
+[ ] Mouse-wheel scrolling.
+
+[ ] Terminal mouse reporting.
+
+[ ] Correct interaction between terminal applications using
+    mouse reporting and normal local text selection.
+
+
+RESIZING
+--------
+
+[ ] Detect window resize.
+
+[ ] Recalculate terminal columns.
+
+[ ] Recalculate terminal rows.
+
+[ ] Resize PTY with TIOCSWINSZ.
+
+[ ] Resize terminal grid.
+
+[ ] Repaint correctly after resize.
+
+[ ] Make sure the narrow-left-column bug does not return after resize.
+
+
+TESTING
+-------
+
+[ ] Test normal shell use.
+
+[ ] Test 1,000 lines of output.
+
+[ ] Test 10,000 lines of output.
+
+[ ] Test very fast output.
+
+[ ] Test long lines.
+
+[ ] Test colored output.
+
+[ ] Test text selection.
+
+[ ] Test copying a small selection.
+
+[ ] Test copying multiple lines.
+
+[ ] Test pasting.
+
+[ ] Test mouse-wheel scrolling.
+
+[ ] Test keyboard scrolling.
+
+[ ] Test window resizing.
+
+[ ] Test nano.
+
+[ ] Test less.
+
+[ ] Test top/htop.
+
+[ ] Test full-screen terminal applications.
+
+
+FUTURE FEATURES
+---------------
+
+[ ] Context menu.
+
+[ ] Font selection.
+
+[ ] Font size adjustment.
+
+[ ] Terminal appearance settings.
+
+[ ] Cursor settings.
+
+[ ] Scrollback settings.
+
+[ ] Configuration file.
+
+[ ] Tabs.
+
+
+REPLACEMENT REQUIREMENTS
+------------------------
+
+Terminally-Hacked should NOT replace QTerminal until the basic
+terminal functions are working.
+
+Minimum replacement requirements:
+
+[ ] Full-width rendering
+[ ] Correct terminal grid
+[ ] Scrollback
+[ ] Text selection/highlighting
+[ ] Copy selected text
+[ ] Paste
+[ ] ANSI colors
+[ ] Cursor handling
+[ ] Keyboard handling
+[ ] Escape-sequence handling
+[ ] PTY resizing
+[ ] Basic full-screen terminal applications
+
+
+CURRENT DECISION
+----------------
+
+QTerminal stays as the usable terminal for now.
+
+Terminally-Hacked is a development project.
+
+The goal is to eventually replace QTerminal with our own lightweight
+terminal that fits the CRUX + OpenRC + Xorg + Hackedbox system.
+
+No KDE.
+No Plasma.
+No Wayland requirement.
+No desktop-environment infrastructure.
