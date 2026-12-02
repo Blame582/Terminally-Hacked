@@ -119,6 +119,26 @@ footer a { color: var(--green); }
     .meta { flex-wrap: wrap; }
     .term-body { padding: 18px 15px; font-size: 10px; }
 }
+.app-shot {
+    margin: 0;
+    border: 1px solid #39443a;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #0b0f0c;
+    box-shadow: 0 26px 80px rgba(0,0,0,.38);
+}
+.app-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.app-shot figcaption {
+    padding: 10px 13px;
+    color: #a0aa9d;
+    background: #171c18;
+    border-top: 1px solid #303a31;
+    font: 10px var(--mono);
+}
 </style>
 </head>
 <body>
@@ -147,22 +167,13 @@ footer a { color: var(--green); }
         </div>
         <div class="meta"><span>X11</span><span>GPL-3.0</span><span>In development</span></div>
     </div>
-    <div class="terminal" aria-label="Decorative terminal window preview">
-        <div class="term-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="term-title">TERMINALLY-HACKED — SESSION</span></div>
-        <div class="term-body">
-            <div><span class="dim">[ hackedbox :: x11 ]</span></div>
-            <div class="term-rule"></div>
-            <div><span class="prompt">blame@crux</span><span class="dim"> ~ $ </span><span class="cmd">uname -s</span></div>
-            <div>Linux</div>
-            <div><span class="prompt">blame@crux</span><span class="dim"> ~ $ </span><span class="cmd">echo $DESKTOP_SESSION</span></div>
-            <div>hackedbox</div>
-            <div><span class="prompt">blame@crux</span><span class="dim"> ~ $ </span><span class="cmd">printf "Keep it simple. Keep it X11.\n"</span></div>
-            <div>Keep it simple. Keep it X11.</div>
-            <div class="term-rule"></div>
-            <div><span class="term-label">terminally-hacked</span><span class="dim"> :: development build</span></div>
-            <div><span class="prompt">blame@crux</span><span class="dim"> ~ $ </span><span class="cursor"></span></div>
-        </div>
-    </div>
+    <figure class="app-shot">
+	    <img src="terminally-hacked.png"
+	         alt="Terminally-Hacked running on CRUX Linux">
+	    <figcaption>
+	        Terminally-Hacked running on CRUX Linux
+	    </figcaption>
+	</figure>
 </section>
 
 <section id="about">
